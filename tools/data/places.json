@@ -1,0 +1,36 @@
+{
+  "_about": "Hand-picked points used by the build scripts. All coordinates are [lat, lng]. Values were chosen by looking at the OpenStreetMap map; see tools/README.md.",
+  "source_beckermonds": [54.2184, -2.1951],
+  "ilkley_old_bridge": [53.9291, -1.8304],
+  "confluence_wharfe_ouse": [53.8446, -1.1346],
+  "cawood": [53.8330, -1.1300],
+  "walk_valley_floor": {
+    "_about": "Day 2 leaves the Dales Way and follows the river itself between these two points.",
+    "kettlewell": [54.14666, -2.04923],
+    "linton_falls": [54.0657, -1.99972]
+  },
+  "trace_anchors_ilkley_otley": {
+    "_about": "Points on the river clicked by hand to keep the tile trace in the river between Ilkley and Otley.",
+    "points": [[53.92774, -1.77953], [53.92102, -1.76854], [53.92183, -1.75206], [53.92046, -1.73859]]
+  },
+  "ouse_sketch": {
+    "_about": "Rough course of the River Ouse near the confluence, only for the illustrated map.",
+    "points": [[53.8800, -1.1070], [53.8620, -1.1150], [53.8520, -1.1240], [53.8446, -1.1346], [53.8370, -1.1310],
+               [53.8320, -1.1270], [53.8325, -1.1120], [53.8260, -1.0930], [53.8120, -1.0750]]
+  },
+  "bike_villages": {
+    "_about": "Village points on roads, used where the cycle route leaves the river (see tools/bike_build.py).",
+    "Barden": [54.0126, -1.9218],
+    "BoltonAbbey": [53.9823, -1.8912],
+    "Ilkley": [53.9255, -1.8230],
+    "Otley": [53.9058, -1.6930],
+    "Leathley": [53.9395, -1.6430],
+    "Weeton": [53.917813, -1.561169],
+    "Kearby": [53.9135, -1.4950],
+    "Linton": [53.9185, -1.4050],
+    "Wetherby": [53.9270, -1.3860],
+    "Tadcaster": [53.8848, -1.2615],
+    "Stutton": [53.8700, -1.2790],
+    "KirkbyWharfe": [53.8467, -1.2338]
+  }
+}
