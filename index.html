@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Down the Wharfe</title>
+  <meta name="description" content="A six-day walk down the whole River Wharfe, from its source at Beckermonds to its meeting with the Ouse — with an interactive map, an illustrated map and commentary.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">Down the Wharfe</a>
+    <nav>
+      <a href="#route">Route</a>
+      <a href="#map">Map</a>
+      <a href="#illustrated">Illustrated</a>
+      <a href="#commentary">Commentary</a>
+      <a href="#cycling">Cycling</a>
+      <a href="#practical">Practical</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <svg class="hero-art" viewBox="0 0 1200 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <path class="h4" d="M0 170 C120 120 220 140 330 110 C430 80 520 130 640 100 C760 70 880 120 980 90 C1080 60 1150 90 1200 80 V360 H0Z"/>
+        <path class="h3" d="M0 220 C140 180 260 210 380 175 C520 135 640 200 780 165 C900 135 1020 190 1200 150 V360 H0Z"/>
+        <path class="h2" d="M0 270 C160 240 300 265 460 235 C600 210 760 260 900 230 C1020 205 1110 240 1200 225 V360 H0Z"/>
+        <g class="walls">
+          <path d="M60 300 C200 285 340 292 470 270"/><path d="M520 268 C640 255 760 280 880 262"/>
+          <path d="M240 318 C380 300 520 312 660 296"/><path d="M700 320 C820 305 980 300 1150 290"/>
+        </g>
+        <g class="barn"><rect x="868" y="236" width="34" height="20"/><path d="M864 238 L885 222 L906 238Z"/></g>
+        <path class="river" d="M-10 352 C200 330 330 360 520 336 C700 312 860 352 1210 322"/>
+      </svg>
+      <div class="hero-text">
+        <p class="eyebrow">Wharfedale · Yorkshire</p>
+        <h1>Down the Wharfe</h1>
+        <p class="lede">The whole river, source to end: from a meeting of moorland becks in Langstrothdale, down through the limestone and oak woods of the Dales, past Otley, Wetherby and Tadcaster, to the place where the Wharfe joins the Ouse. Six days, staying beside the water wherever the paths allow.</p>
+        <dl class="stats" id="stats"></dl>
+      </div>
+    </section>
+
+    <section id="route" class="section">
+      <div class="section-head">
+        <h2>The route at a glance</h2>
+        <p>Down to Ilkley the route mostly follows the Dales Way, but keeps to the valley floor between Kettlewell and Grassington where the Dales Way climbs away from the river. Below Ilkley there is no waymarked trail; the line on the map there (and between Kettlewell and Grassington) follows the river itself, and on the ground you'll use the riverside footpaths, field paths and quiet lanes nearest to it. Walking downstream means the river grows with you: a beck at the start, a broad tidal river at the end, and mostly downhill.</p>
+      </div>
+      <div class="days" id="days"></div>
+    </section>
+
+    <section id="map" class="section">
+      <div class="section-head">
+        <h2>Interactive map</h2>
+        <p>Switch between the walking route and the road-cycling route, pick a day to zoom to it, tap a numbered stop for a note, or run your pointer along the height profile to see where you'd be.</p>
+      </div>
+      <div class="map-tools">
+        <div class="mode" role="group" aria-label="Route type">
+          <button data-mode="walk" aria-pressed="true">On foot</button>
+          <button data-mode="bike" aria-pressed="false">By road bike</button>
+        </div>
+        <div class="chips" role="group" aria-label="Show part of route" id="chips"></div>
+      </div>
+      <div class="map-wrap">
+        <div id="leaflet" aria-label="Map of the route"></div>
+        <ol class="stop-list" id="stopList"></ol>
+      </div>
+      <div class="map-foot">
+        <p class="legend" id="mapLegend"></p>
+        <button class="dl-btn" id="gpxBtn">Download route (GPX)</button>
+      </div>
+      <figure class="profile">
+        <svg id="profile" role="img" aria-label="Height profile of the walk"></svg>
+        <figcaption id="profileReadout">Height above sea level along the walk</figcaption>
+      </figure>
+    </section>
+
+    <section id="cycling" class="section">
+      <div class="section-head">
+        <h2>By road bike</h2>
+        <p>The same river by bike: from Beckermonds to Cawood, the nearest road to the Wharfe's meeting with the Ouse, keeping as close to the river as the roads allow and using lanes and minor roads wherever there's a sensible choice. Town centres are included; fast A-roads are not, apart from a few short stretches with no realistic alternative.</p>
+      </div>
+      <dl class="stats bike-stats" id="bikeStats"></dl>
+      <div class="practical-grid">
+        <article>
+          <h3>The line</h3>
+          <p>Above Ilkley there's essentially one road up the dale: the B6160 from Bolton Abbey to Buckden, plus the little lane over to Hubberholme and Beckermonds. It's quiet midweek but busy with visitors on summer weekends. The route uses the quieter east-bank lane through Conistone rather than the main road past Kilnsey.</p>
+          <p>Below Ilkley the route was built by putting a waypoint on the river every few kilometres and finding the nearest quiet road to each, so it stays within a kilometre of the water for about three-quarters of the way. The exception is Otley to Harewood, where the only riverside road is the busy A659: there it climbs over the north-bank lanes through Leathley and Weeton, crosses the A61 and follows the lane through Kearby and Linton into Wetherby. Below Wetherby it uses quiet roads to Tadcaster, then the flat lanes past Stutton, Kirkby Wharfe and Ulleskelf to Cawood.</p>
+          <button class="link-btn" data-mode="bike" data-scroll="1">Show the cycling route on the map ↑</button>
+        </article>
+        <article>
+          <h3>Suggested split</h3>
+          <ul class="bike-days" id="bikeDays"></ul>
+          <p>Strong riders can do it in a long day. Ilkley makes a natural halfway point, with a station for an exit or a restart.</p>
+        </article>
+        <article class="warn">
+          <h3>Busy bits to know about</h3>
+          <p>The route avoids main roads almost everywhere, but a few short sections are hard to avoid (dashed orange on the map): a crossing of the A61 near Weeton, short town-centre stretches through Wetherby and Tadcaster, and about 1.4 km of the A162 south of Tadcaster towards Kirkby Wharfe.</p>
+          <p>At Bolton Bridge the route uses a short stretch of footway (about 150 m) to avoid the A59. Walk the bike there.</p>
+        </article>
+        <article>
+          <h3>Hills and surfaces</h3>
+          <p>About 840 m of climbing, nearly all in the Dales and the switchback lanes between Otley and Wetherby; the last 35 km are almost flat. All on tarmac, though the upper dale lanes can be gravelly and the lower lanes muddy after harvest. Watch for gated roads in Langstrothdale.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="illustrated" class="section">
+      <div class="section-head">
+        <h2>The illustrated map</h2>
+        <p>The whole river as a walker remembers it, drawn as an old-fashioned strip map you scroll along: fells and woods in the Dales, meadows and parkland lower down. The river and path follow the real ground; everything else is drawn by hand, roughly where it belongs. Drag or scroll sideways to follow the river, and tap a number to read about it.</p>
+      </div>
+      <div class="illus-frame">
+        <svg id="illus" role="img" aria-label="Illustrated map of the walk down the Wharfe"></svg>
+      </div>
+    </section>
+
+    <section id="commentary" class="section">
+      <div class="section-head">
+        <h2>Commentary</h2>
+        <p>Notes for each stop along the way, in the order you meet them.</p>
+      </div>
+      <div id="commentaryBody"></div>
+    </section>
+
+    <section id="practical" class="section">
+      <div class="section-head"><h2>Before you go</h2></div>
+      <div class="practical-grid">
+        <article>
+          <h3>Getting there and back</h3>
+          <p>Ilkley, Burley-in-Wharfedale and Ulleskelf have railway stations, and Otley, Wetherby, Tadcaster and Cawood have buses towards Leeds, York or Selby. Buses run up the dale from Skipton to Grassington, Kettlewell and Buckden, but services are limited, especially on Sundays and in winter — check current timetables before relying on them.</p>
+          <p>There is no public transport to Beckermonds. Either take a taxi, or start at Buckden and walk up to the source and back as a warm-up (about 16 km round trip).</p>
+        </article>
+        <article>
+          <h3>Where to stay</h3>
+          <p>The six-day split above stops at Kettlewell, Burnsall, Ilkley, Harewood and Boston Spa. The upper dale has inns, B&amp;Bs and bunkhouses; lower down there are hotels in Ilkley, Otley, Wetherby and Tadcaster if you'd rather break the days differently. The walk splits neatly in two at Ilkley, which has a good train service. Book ahead in summer.</p>
+        </article>
+        <article>
+          <h3>Maps and waymarking</h3>
+          <p>The Dales Way above Ilkley is well signed but not foolproof; below Ilkley the route is not waymarked at all, and the line on this page traces the river, not a surveyed footpath. Carry a proper map — OS Explorer OL30, OL2 and 297, plus the sheets for the Tadcaster and Selby area — or a phone with offline maps, and expect the odd path to be diverted or overgrown. The map on this page is for planning, not navigation.</p>
+        </article>
+        <article class="warn">
+          <h3>Stay safe by the water</h3>
+          <p>The Wharfe rises fast after rain on the fells, and below Tadcaster the ings flood most winters — check flood warnings before the last two days. Never attempt to jump the Strid, and don't use stepping stones when water is flowing over them. Keep dogs on leads near livestock and close gates behind you.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Route and river data © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a> (ODbL). Heights from <a href="https://open-meteo.com/">Open-Meteo</a> elevation data. Cycling route planned with <a href="https://brouter.de/">BRouter</a>. Distances are measured along the mapped path and are approximate. Between Kettlewell and Grassington and below Ilkley the line follows the course of the river (traced from OpenStreetMap), not a surveyed footpath, so walking distances there will be a little longer. It is not an official trail; check rights of way and diversions before you go.</p>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+  <script src="js/geo.js"></script>
+  <script src="js/bike.js"></script>
+  <script src="js/stops.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/illustrated.js"></script>
+</body>
+</html>
